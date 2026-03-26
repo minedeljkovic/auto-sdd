@@ -396,6 +396,9 @@ New components/modules should get a 2-3 letter prefix.
 | Documentation queue | `.specs/doc-queue.md` (created by `/spec-init` or `doc-loop-local.sh`) |
 | Cross-cutting learnings | `.specs/learnings/` (by category) |
 | Codebase summary | `.specs/codebase-summary.md` |
+| Copilot CLI instructions | `.github/copilot-instructions.md` |
+| Claude Code instructions | `CLAUDE.md` |
+| Cursor rules | `.cursor/rules/specs-workflow.mdc` |
 
 ---
 

@@ -112,8 +112,8 @@
 # COMPOUND: whether to run the compound (learnings) phase after drift check.
 #   Defaults to "true". Set to "false" to skip.
 #
-# CLI_PROVIDER: cursor (default) or claude. Use cursor for Cursor CLI (agent),
-#   claude for Claude Code CLI. Model names differ per provider.
+# CLI_PROVIDER: cursor (default), claude, or copilot. Use cursor for Cursor CLI (agent),
+#   claude for Claude Code CLI, copilot for GitHub Copilot CLI. Model names differ per provider.
 #
 # MODEL SELECTION: which AI model to use for each agent invocation.
 #   Each step gets its own fresh context window — choose the model per step.
@@ -249,6 +249,8 @@ fi
 
 if [ "$CLI_PROVIDER" = "claude" ]; then
     command -v claude &>/dev/null || { fail "Claude Code CLI not found. Install from: https://code.claude.com"; exit 1; }
+elif [ "$CLI_PROVIDER" = "copilot" ]; then
+    command -v copilot &>/dev/null || { fail "GitHub Copilot CLI not found. Install: npm install -g @github/copilot"; exit 1; }
 else
     command -v agent &>/dev/null || { fail "Cursor CLI (agent) not found. Install from: https://cursor.com/cli"; exit 1; }
 fi
@@ -389,6 +391,12 @@ run_agent() {
                 claude -p "$prompt" --output-format text --dangerously-skip-permissions --model "$model" 2>&1 | tee "$agent_output" || exit_code=$?
             else
                 claude -p "$prompt" --output-format text --dangerously-skip-permissions 2>&1 | tee "$agent_output" || exit_code=$?
+            fi
+        elif [ "$CLI_PROVIDER" = "copilot" ]; then
+            if [ -n "$model" ]; then
+                copilot -p "$prompt" --output-format text --allow-all-tools --model "$model" 2>&1 | tee "$agent_output" || exit_code=$?
+            else
+                copilot -p "$prompt" --output-format text --allow-all-tools 2>&1 | tee "$agent_output" || exit_code=$?
             fi
         else
             if [ -n "$model" ]; then

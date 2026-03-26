@@ -1,0 +1,7 @@
+{
+	"name": "auto-sdd-dev",
+	"image": "mcr.microsoft.com/devcontainers/base:noble",
+	"features": {
+		"ghcr.io/devcontainers/features/copilot-cli:1": {}
+	}
+}

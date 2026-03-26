@@ -9,7 +9,7 @@ A framework for AI-assisted development that combines:
 - **Roadmap-Driven Automation** - Build entire apps feature-by-feature
 - **Overnight Automation** - Wake up to draft PRs
 
-Works with both **Cursor** and **Claude Code**. Build scripts (`build-loop-local.sh`, `overnight-autonomous.sh`) support either CLI — set `CLI_PROVIDER=cursor` or `CLI_PROVIDER=claude` in `.env.local`.
+Works with **Cursor**, **Claude Code**, and **GitHub Copilot CLI**. Build scripts (`build-loop-local.sh`, `overnight-autonomous.sh`) support all three — set `CLI_PROVIDER=cursor`, `CLI_PROVIDER=claude`, or `CLI_PROVIDER=copilot` in `.env.local`.
 
 ## Installation
 
@@ -30,17 +30,18 @@ git auto
 
 This copies all SDD files into your current project:
 - `VERSION` - Framework version (semver)
-- `.cursor/` - Cursor rules, commands, hooks
+- `.cursor/` - Cursor rules, commands, hooks (commands also serve as GitHub Copilot CLI skills)
 - `.claude/` - Claude Code commands
+- `.github/` - GitHub Copilot CLI instructions
 - `.specs/` - Feature specs, learnings, design system, personas, roadmap
 - `scripts/` - Automation scripts
-- `CLAUDE.md` - Agent instructions
+- `CLAUDE.md` - Agent instructions (Claude Code)
 
 ### Option 2: Manual Clone
 
 ```bash
 git clone https://github.com/AdrianRogowski/auto-sdd.git
-cp -r auto-sdd/.cursor auto-sdd/.claude auto-sdd/.specs auto-sdd/scripts auto-sdd/CLAUDE.md .
+cp -r auto-sdd/.cursor auto-sdd/.claude auto-sdd/.github auto-sdd/.specs auto-sdd/scripts auto-sdd/CLAUDE.md .
 rm -rf auto-sdd
 ```
 
@@ -54,7 +55,7 @@ Instead, use the two-step upgrade process:
 # Step 1: Stage the latest files (creates .sdd-upgrade/ directory)
 git auto-upgrade
 
-# Step 2: Run the upgrade (in Cursor or Claude Code)
+# Step 2: Run the upgrade (in Cursor, Claude Code, or Copilot CLI)
 /sdd-migrate
 ```
 
@@ -397,8 +398,11 @@ Unlike generic design token templates, `/design-tokens` derives a **tailored** s
 .
 ├── VERSION                 # Framework version (semver)
 ├── CHANGELOG.md            # Release history
+├── .github/
+│   └── copilot-instructions.md  # GitHub Copilot CLI instructions (SDD workflow)
+│
 ├── .cursor/
-│   ├── commands/           # Slash command definitions
+│   ├── commands/           # Slash command definitions (also serve as Copilot CLI skills)
 │   ├── rules/              # Cursor rules (SDD workflow, design tokens)
 │   ├── hooks.json          # Cursor hooks configuration
 │   └── hooks/              # Hook scripts
@@ -526,9 +530,10 @@ The system integrates with Jira and Slack via MCPs:
 Configure in `.env.local`:
 
 ```bash
-# CLI provider for build scripts (cursor | claude)
+# CLI provider for build scripts (cursor | claude | copilot)
 # - cursor: Cursor CLI (agent) — default
 # - claude: Claude Code CLI (model names differ per provider)
+# - copilot: GitHub Copilot CLI
 CLI_PROVIDER=cursor
 
 # Slack
@@ -664,6 +669,9 @@ Categories: `testing.md`, `performance.md`, `security.md`, `api.md`, `design.md`
 # Use Claude Code CLI instead
 CLI_PROVIDER=claude ./scripts/build-loop-local.sh
 
+# Use GitHub Copilot CLI instead
+CLI_PROVIDER=copilot ./scripts/build-loop-local.sh
+
 # Full validation: tests + code review
 POST_BUILD_STEPS="test,code-review" ./scripts/build-loop-local.sh
 
@@ -697,6 +705,9 @@ CLI_PROVIDER=claude RATE_LIMIT_BACKOFF=120 RATE_LIMIT_MAX_WAIT=18000 ./scripts/b
 # Use Claude Code CLI
 CLI_PROVIDER=claude ./scripts/doc-loop-local.sh
 
+# Use GitHub Copilot CLI
+CLI_PROVIDER=copilot ./scripts/doc-loop-local.sh
+
 # Discovery only (review queue before processing)
 ./scripts/doc-loop-local.sh --discovery-only
 
@@ -721,12 +732,12 @@ COMMIT_EVERY=3 ./scripts/doc-loop-local.sh
 
 ## Requirements
 
-- **Cursor** or **Claude Code** (for slash commands)
+- **Cursor**, **Claude Code**, or **GitHub Copilot CLI** (for slash commands)
 - **GitHub CLI** (`gh`) for PR creation
 - **yq** for YAML parsing (`brew install yq`)
 
 For build scripts (`build-loop-local.sh`, `overnight-autonomous.sh`):
-- **Cursor CLI** (`agent`) or **Claude Code CLI** (`claude`) — set `CLI_PROVIDER=cursor` or `CLI_PROVIDER=claude` in `.env.local`
+- **Cursor CLI** (`agent`), **Claude Code CLI** (`claude`), or **GitHub Copilot CLI** (`copilot`) — set `CLI_PROVIDER` in `.env.local`
 - macOS (for launchd scheduling of overnight runs)
 
 ## Example: Building a Full App
@@ -800,7 +811,7 @@ git auto
 
 ## Credits
 
-Inspired by [Ryan Carson's Compound Engineering](https://x.com/ryancarson) approach, adapted for Cursor/Claude Code and the SDD workflow.
+Inspired by [Ryan Carson's Compound Engineering](https://x.com/ryancarson) approach, adapted for Cursor, Claude Code, GitHub Copilot CLI, and the SDD workflow.
 
 ## License
 

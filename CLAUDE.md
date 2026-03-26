@@ -2,6 +2,8 @@
 
 This project uses a spec-driven development workflow. Follow these rules in all interactions.
 
+> **Shared instructions**: This file (`CLAUDE.md`) is read by **Claude Code** as project memory. It is also symlinked as `.github/copilot-instructions.md` for **GitHub Copilot CLI**. Cursor uses `.cursor/rules/specs-workflow.mdc`. All three contain the same SDD workflow rules.
+
 ## Core Principle
 
 **Spec before code.** Define behavior before implementing it.
@@ -488,6 +490,9 @@ When working with specs, always tell the user:
 | Mapping | `.specs/mapping.md` (auto-generated) |
 | Documentation queue | `.specs/doc-queue.md` (created by `/spec-init` or `doc-loop-local.sh`) |
 | Cross-cutting learnings | `.specs/learnings/` (by category) |
+| Copilot CLI instructions | `.github/copilot-instructions.md` |
+| Claude Code instructions | `CLAUDE.md` |
+| Cursor rules | `.cursor/rules/specs-workflow.mdc` |
 
 ---
 

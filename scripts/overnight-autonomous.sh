@@ -91,6 +91,8 @@ cd "$PROJECT_DIR"
 # Check prerequisites
 if [ "$CLI_PROVIDER" = "claude" ]; then
     command -v claude &>/dev/null || { error "Claude Code CLI not found. Install from: https://code.claude.com"; exit 1; }
+elif [ "$CLI_PROVIDER" = "copilot" ]; then
+    command -v copilot &>/dev/null || { error "GitHub Copilot CLI not found. Install: npm install -g @github/copilot"; exit 1; }
 else
     command -v agent &>/dev/null || { error "Cursor CLI (agent) not found. Install from: https://cursor.com/cli"; exit 1; }
 fi
@@ -134,6 +136,12 @@ run_agent() {
                 claude -p "$prompt" --output-format text --dangerously-skip-permissions --model "$model" 2>&1 | tee "$agent_output" || exit_code=$?
             else
                 claude -p "$prompt" --output-format text --dangerously-skip-permissions 2>&1 | tee "$agent_output" || exit_code=$?
+            fi
+        elif [ "$CLI_PROVIDER" = "copilot" ]; then
+            if [ -n "$model" ]; then
+                copilot -p "$prompt" --output-format text --allow-all-tools --model "$model" 2>&1 | tee "$agent_output" || exit_code=$?
+            else
+                copilot -p "$prompt" --output-format text --allow-all-tools 2>&1 | tee "$agent_output" || exit_code=$?
             fi
         else
             if [ -n "$model" ]; then

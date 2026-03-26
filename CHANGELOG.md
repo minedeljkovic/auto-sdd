@@ -2,6 +2,28 @@
 
 Versioning: MAJOR.MINOR.PATCH — MAJOR = breaking changes (renamed commands, changed directory structure, removed config), MINOR = new features (new commands, new phases, new config), PATCH = bug fixes only.
 
+## 2.3.0 — GitHub Copilot CLI Support
+
+### New
+- **GitHub Copilot CLI support** — SDD framework now works with GitHub Copilot CLI in addition to Cursor and Claude Code. All three platforms are fully supported: interactive slash commands, always-on project instructions, and headless build automation.
+- **`.github/copilot-instructions.md`** — Symlink to `CLAUDE.md`. GitHub Copilot reads this file automatically as project-level custom instructions, giving it the full SDD workflow. Single source of truth — updating `CLAUDE.md` keeps both platforms in sync. `cp -r` (used by `git auto` install) preserves the symlink.
+- **Slash commands as Copilot CLI skills** — The existing `.cursor/commands/` files are automatically discovered as skills by GitHub Copilot CLI (all 25 commands available as `/spec-first`, `/tdd`, `/build-next`, etc.). No new files needed.
+- **`CLI_PROVIDER=copilot` in build scripts** — `copilot -p "PROMPT" --output-format text --allow-all-tools [--model MODEL]` is the programmatic equivalent of `claude -p` and `agent -p --force`. Supported in `build-loop-local.sh`, `overnight-autonomous.sh`, and `doc-loop-local.sh`.
+
+### Changed
+- **`README.md`** — Added GitHub Copilot CLI as a supported platform throughout: intro, directory structure, install listing, requirements, build/doc-loop examples, credits.
+- **`CLAUDE.md`** — Added a note at the top explaining the symlink relationship. Added `.github/copilot-instructions.md`, `CLAUDE.md`, and `.cursor/rules/specs-workflow.mdc` to the File Locations table.
+- **`.cursor/rules/specs-workflow.mdc`** — Same File Locations update.
+- **`.env.local.example`** — `CLI_PROVIDER` updated to document `copilot` as a valid option with model name guidance.
+
+### Platform Support Matrix
+
+| Platform | Always-on instructions | Slash commands | Headless automation |
+|----------|----------------------|----------------|---------------------|
+| Cursor | `.cursor/rules/specs-workflow.mdc` | `.cursor/commands/` | ✅ `CLI_PROVIDER=cursor` |
+| Claude Code | `CLAUDE.md` | `.claude/commands/` | ✅ `CLI_PROVIDER=claude` |
+| GitHub Copilot CLI | `.github/copilot-instructions.md` → `CLAUDE.md` | `.cursor/commands/` (as skills) | ✅ `CLI_PROVIDER=copilot` |
+
 ## 2.2.4 — Sync CLAUDE.md with Cursor Rules
 
 ### Fixed
